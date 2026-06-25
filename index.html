@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 YOU WON FREE ROBUX!! 🎉 CLAIM NOW</title>
+<style>
+  :root {
+    --hot-pink: #ff2d95;
+    --electric-yellow: #fff200;
+    --neon-green: #39ff14;
+    --sky-blue: #00d4ff;
+    --deep-purple: #2d0a4e;
+    --orange: #ff7a00;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--deep-purple), #4a0e7a, #1a0533);
+    background-size: 400% 400%;
+    animation: bgShift 8s ease infinite;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating confetti background */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 30px 15px 10px;
+  }
+
+  .logo-badge {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--electric-yellow), var(--orange));
+    color: #1a0533;
+    font-weight: 900;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255, 242, 0, 0.7);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  h1.main-title {
+    font-size: clamp(2rem, 8vw, 4.2rem);
+    margin: 10px auto 6px;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--electric-yellow), var(--neon-green), var(--sky-blue), var(--hot-pink), var(--electric-yellow));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite, pulse 1.6s ease-in-out infinite;
+    text-shadow: 0 0 40px rgba(255,255,255,0.25);
+    max-width: 900px;
+  }
+
+  @keyframes shine {
+    to { background-position: 300% center; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 700;
+    color: var(--electric-yellow);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+
+  /* Countdown */
+  .countdown-wrap {
+    position: relative;
+    z-index: 1;
+    margin: 20px auto 30px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid var(--neon-green);
+    border-radius: 18px;
+    padding: 18px 26px;
+    box-shadow: 0 0 35px rgba(57,255,20,0.45);
+  }
+
+  .countdown-label {
+    width: 100%;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #fff;
+    opacity: 0.85;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .time-box {
+    background: linear-gradient(180deg, #1a0533, #000);
+    border-radius: 10px;
+    min-width: 70px;
+    padding: 10px 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .time-box .num {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 900;
+    color: var(--neon-green);
+    text-shadow: 0 0 12px var(--neon-green);
+    display: block;
+    line-height: 1;
+  }
+
+  .time-box .unit {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: #aaa;
+    text-transform: uppercase;
+  }
+
+  /* Stats / social proof */
+  .stats-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 10px auto 36px;
+    max-width: 900px;
+    padding: 0 14px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 18px 22px;
+    min-width: 150px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.25s;
+  }
+  .stat-card:hover { transform: translateY(-6px) scale(1.03); }
+
+  .stat-card .stat-num {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--sky-blue);
+    text-shadow: 0 0 10px rgba(0,212,255,0.6);
+  }
+  .stat-card .stat-label {
+    font-size: 0.8rem;
+    color: #eee;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Badges */
+  .badges-section {
+    position: relative;
+    z-index: 1;
+    margin: 30px auto;
+    max-width: 950px;
+    padding: 0 16px;
+  }
+
+  .badges-title {
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    color: white;
+    margin-bottom: 18px;
+    text-shadow: 0 0 14px var(--hot-pink);
+  }
+
+  .badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .badge {
+    background: linear-gradient(160deg, #fff8d6, #ffd93d 60%, var(--orange));
+    color: #3a1d00;
+    border-radius: 16px;
+    width: 150px;
+    padding: 16px 10px 14px;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.5), 0 8px 18px rgba(0,0,0,0.4);
+    position: relative;
+    animation: bob 3s ease-in-out infinite;
+  }
+  .badge:nth-child(2) { animation-delay: 0.3s; }
+  .badge:nth-child(3) { animation-delay: 0.6s; }
+  .badge:nth-child(4) { animation-delay: 0.9s; }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  .badge .icon { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+  .badge .label { font-weight: 900; font-size: 0.95rem; line-height: 1.2; }
+  .badge .ribbon {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--hot-pink);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* Hype messages */
+  .hype-section {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hype-line {
+    font-size: clamp(1.1rem, 3.6vw, 1.6rem);
+    font-weight: 800;
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.07);
+    border-left: 6px solid var(--neon-green);
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .hype-line:nth-child(2) { border-left-color: var(--sky-blue); }
+  .hype-line:nth-child(3) { border-left-color: var(--hot-pink); }
+  .hype-line:nth-child(4) { border-left-color: var(--electric-yellow); }
+  .hype-line:nth-child(5) { border-left-color: var(--orange); }
+
+  /* Fake progress bar */
+  .progress-section {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 18px;
+  }
+  .progress-label {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--electric-yellow);
+  }
+  .progress-track {
+    background: rgba(0,0,0,0.5);
+    border-radius: 30px;
+    height: 28px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 87%;
+    border-radius: 30px;
+    background: linear-gradient(90deg, var(--neon-green), var(--sky-blue));
+    box-shadow: 0 0 18px var(--neon-green);
+    animation: fillGrow 2s ease-out;
+  }
+  @keyframes fillGrow {
+    from { width: 0%; }
+    to { width: 87%; }
+  }
+
+  /* CTA button */
+  .claim-wrap {
+    position: relative;
+    z-index: 1;
+    margin: 60px auto 70px;
+    padding: 0 16px;
+  }
+
+  .claim-btn {
+    font-family: inherit;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-weight: 900;
+    padding: 26px 56px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--hot-pink), var(--orange), var(--electric-yellow), var(--neon-green), var(--sky-blue), var(--hot-pink));
+    background-size: 300% auto;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    box-shadow: 0 0 50px rgba(255,45,149,0.7), 0 10px 30px rgba(0,0,0,0.5);
+    animation: shine 3s linear infinite, megaPulse 1.1s ease-in-out infinite;
+    transition: transform 0.15s;
+    letter-spacing: 1px;
+  }
+
+  .claim-btn:hover {
+    transform: scale(1.07);
+  }
+
+  .claim-btn:active {
+    transform: scale(0.96);
+  }
+
+  @keyframes megaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .claim-sub {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #ddd;
+    opacity: 0.8;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<header>
+  <div class="logo-badge">⚡ ROBLOX REWARDS NETWORK ⚡</div>
+  <h1 class="main-title">🎉 CONGRATULATIONS!! YOU'RE ONE STEP AWAY FROM FREE ROBUX! 🎉</h1>
+  <p class="subtitle">🚀 Don't miss this incredible opportunity — your reward is waiting RIGHT NOW!</p>
+</header>
+
+<div class="countdown-wrap">
+  <div class="countdown-label">⏰ Offer expires in:</div>
+  <div class="time-box"><span class="num" id="hrs">00</span><span class="unit">Hours</span></div>
+  <div class="time-box"><span class="num" id="mins">09</span><span class="unit">Mins</span></div>
+  <div class="time-box"><span class="num" id="secs">59</span><span class="unit">Secs</span></div>
+</div>
+
+<section class="stats-row">
+  <div class="stat-card">
+    <div class="stat-num">💎 1,402,938</div>
+    <div class="stat-label">Robux Claimed Today</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">⭐ 87,210</div>
+    <div class="stat-label">Happy Winners</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">🔥 4.9 / 5</div>
+    <div class="stat-label">Excitement Rating</div>
+  </div>
+</section>
+
+<section class="badges-section">
+  <div class="badges-title">🏆 You've Unlocked These Achievements!</div>
+  <div class="badge-grid">
+    <div class="badge"><span class="ribbon">NEW!</span><span class="icon">🎯</span><span class="label">Lucky Visitor</span></div>
+    <div class="badge"><span class="icon">💰</span><span class="label">Reward Eligible</span></div>
+    <div class="badge"><span class="ribbon">HOT</span><span class="icon">🛡️</span><span class="label">Verified Human</span></div>
+    <div class="badge"><span class="icon">👑</span><span class="label">VIP Status</span></div>
+  </div>
+</section>
+
+<section class="progress-section">
+  <div class="progress-label">📦 Reward Generation Progress</div>
+  <div class="progress-track"><div class="progress-fill"></div></div>
+</section>
+
+<section class="hype-section">
+  <div class="hype-line">💎 Thousands of users have already claimed their prize — will you be next?</div>
+  <div class="hype-line">⭐ Your moment is here. Take action now before this offer disappears!</div>
+  <div class="hype-line">🚀 This is the easiest reward you'll ever unlock. Just one click stands between you and glory!</div>
+  <div class="hype-line">🔥 Claim Now and see what awaits you. Trust us, it's worth it!</div>
+  <div class="hype-line">🎉 You've made it this far — don't stop now! Greatness is one tap away!</div>
+</section>
+
+<div class="claim-wrap">
+  <button class="claim-btn" id="claimBtn">🎁 CLAIM NOW 🎁</button>
+  <div class="claim-sub">100% guaranteed* excitement. Click to reveal your reward.</div>
+</div>
+
+<footer>
+  This is a parody / prank page made for fun. No real rewards, points, or Robux are involved — just good vibes (and a surprise).
+</footer>
+
+<script>
+  // Confetti background
+  const emojis = ['🎉','⭐','💎','🔥','🏆','🚀','✨'];
+  const container = document.getElementById('confetti-container');
+  for (let i = 0; i < 35; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (6 + Math.random() * 8) + 's';
+    el.style.animationDelay = (Math.random() * 8) + 's';
+    el.style.fontSize = (14 + Math.random() * 18) + 'px';
+    container.appendChild(el);
+  }
+
+  // Fake countdown timer that loops dramatically (keeps the urgency feeling alive)
+  let totalSeconds = 9 * 60 + 59;
+  const hrsEl = document.getElementById('hrs');
+  const minsEl = document.getElementById('mins');
+  const secsEl = document.getElementById('secs');
+
+  function pad(n) { return n.toString().padStart(2, '0'); }
+
+  function tick() {
+    if (totalSeconds <= 0) {
+      totalSeconds = 9 * 60 + 59; // loop it, the "offer" never really expires
+    } else {
+      totalSeconds--;
+    }
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    hrsEl.textContent = pad(h);
+    minsEl.textContent = pad(m);
+    secsEl.textContent = pad(s);
+  }
+  setInterval(tick, 1000);
+
+  // The big reveal
+  document.getElementById('claimBtn').addEventListener('click', function() {
+    window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+  });
+</script>
+
+</body>
+</html>
